@@ -6,6 +6,8 @@ lang="ar" dir="rtl"), with canonical + hreflang tags, a sitemap with language al
 
 Usage:  python tools/build.py .      (run from the site folder)
 """
+import re
+from datetime import date
 import os, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site"
@@ -102,7 +104,7 @@ JSONLD = """
 LANG_SCRIPT = (
     "<script>(function(){var d=document.documentElement,cur=d.lang,alt=d.getAttribute('data-alt'),s=null;"
     "try{s=localStorage.getItem('itd-lang');}catch(e){}"
-    "if(/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit/i.test(navigator.userAgent))return;"
+    "if(/bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|inspectiontool|google/i.test(navigator.userAgent))return;"
     "var b=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();"
     "var want=s||(b.indexOf('ar')===0?'ar':'en');"
     "if(want!==cur&&alt){location.replace(new URL(alt,location.href).href+location.search+location.hash);}})();</script>")
@@ -133,7 +135,7 @@ def head(page, title_en, title_ar, desc_en, desc_ar):
   <meta property="og:locale:alternate" content="@@LOCALE_ALT@@">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/png" href="https://res.cloudinary.com/o4uwuwtd/image/upload/v1793989055/ITDD.png">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/o4uwuwtd/image/upload/f_auto,q_auto,w_128/v1793989055/ITDD.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -565,7 +567,7 @@ def page_services():
                          for i, (ic, a, b, c, d) in enumerate(FEATURES, 1))
     for i, (ic, a, b, c, d) in enumerate(FEATURES, 1):
         reg(f"feat.{i}.t", b); reg(f"feat.{i}.d", d)
-    return head("services", "Services | IT Digitalize", "الخدمات | IT Digitalize",
+    return head("services", "IT Services: Networks, CCTV, Servers & Web | IT Digitalize", "خدمات الشبكات والكاميرات والسيرفرات والمواقع | IT Digitalize",
                 "Networks & CCTV, servers, websites and IT support — everything your business needs from one team.",
                 "شبكات وكاميرات وسيرفرات ومواقع ودعم فني — كل اللي شغلك محتاجه من فريق واحد.") + header("services") + f'''
   <main>
@@ -609,7 +611,7 @@ def page_pricing():
                f'<span class="goal__icon">{svg(IC[ic], 30, 1.7)}</span>'
                f'{T("strong", f"goal.{gid}.t", te, ta)}{T("span", f"goal.{gid}.d", de, da)}</button>')
     GOALS_HTML = gh
-    return head("pricing", "Pricing & Calculator | IT Digitalize", "الأسعار والحاسبة | IT Digitalize",
+    return head("pricing", "IT Support Prices & Calculator in Cairo | IT Digitalize", "أسعار الدعم الفني وحاسبة التكلفة في القاهرة | IT Digitalize",
                 "Calculate the price of IT services and monthly support plans instantly.",
                 "احسب سعر خدمات الـ IT وباقات الدعم الشهري على طول.") + header("pricing") + f'''
   <main>
@@ -723,7 +725,7 @@ reg("plan.request", "ابدأ الباقة دي")
 
 
 def page_contact():
-    return head("contact", "Contact | IT Digitalize", "تواصل معانا | IT Digitalize",
+    return head("contact", "Contact IT Support in Cairo & Giza | IT Digitalize", "تواصل مع دعم فني في القاهرة والجيزة | IT Digitalize",
                 "Contact IT Digitalize — WhatsApp, phone or the form. Free consultation, reply within 1 hour.",
                 "تواصل مع IT Digitalize — واتساب أو تليفون أو الفورم. استشارة مجانية ورد خلال ساعة.") + header("contact") + f'''
   <main>
@@ -800,6 +802,8 @@ def render(html, name, lang):
             el[attr] = AR[k]
         del el["data-i18n-attr"]
     out = str(soup)
+    # link to the folder URL (the canonical one), not index.html
+    out = re.sub(r'(href|data-alt)="((?:\.\./|ar/)?)index\.html"', lambda m: f'{m[1]}="{m[2] or "./"}"', out)
     if "@@" in out or "data-i18n" in out:
         raise SystemExit(f"unrendered placeholder in {lang}/{name}")
     return out
@@ -820,7 +824,7 @@ for p in PAGE_FILE.values():
             f'    <xhtml:link rel="alternate" hreflang="ar" href="{SITE_URL}ar/{p}"/>\n'
             f'    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}{p}"/>\n')
     for loc in (f"{SITE_URL}{p}", f"{SITE_URL}ar/{p}"):
-        urls += f"  <url>\n    <loc>{loc}</loc>\n{alts}  </url>\n"
+        urls += f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{date.today()}</lastmod>\n{alts}  </url>\n"
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")

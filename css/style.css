@@ -17,7 +17,7 @@
   --white: #fff;
   --radius: 6px;
   --container: 1200px;
-  --hero-image: url("https://res.cloudinary.com/o4uwuwtd/image/upload/v1794246986/IT_Digitalize__Y2K_Tech_Dreamscape.png");
+  --hero-image: url("https://res.cloudinary.com/o4uwuwtd/image/upload/f_auto,q_auto,w_1920,c_limit/v1794246986/IT_Digitalize__Y2K_Tech_Dreamscape.png");
   --font: 'Poppins', system-ui, sans-serif;
   --shadow: 0 12px 30px rgba(0, 0, 0, .5);
 }
