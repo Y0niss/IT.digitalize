@@ -97,8 +97,13 @@ CATS = [  # id, icon, en, ar
 # ---------------------------------------------------------------- shared parts
 JSONLD = """
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"IT Digitalize","url":"%s","logo":"https://res.cloudinary.com/o4uwuwtd/image/upload/v1793989055/ITDD.png","image":"%s","telephone":"+201123674523","areaServed":["Cairo","Giza","Egypt"],"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"sameAs":["%s","%s"],"description":"Networks, CCTV, servers, websites and monthly IT support for businesses in Cairo & Giza."}
-  </script>""" % (SITE_URL, OG_IMAGE, FACEBOOK, LINKEDIN)
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"IT Digitalize","url":"%s","logo":"https://res.cloudinary.com/o4uwuwtd/image/upload/v1793989055/ITDD.png","image":"%s","telephone":"+201123674523","areaServed":["Cairo","Giza","Egypt"],"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"sameAs":["%s","%s"],"description":"IT company in Egypt: security cameras, networks, servers, web design and monthly IT support in Cairo & Giza.","hasOfferCatalog":{"@type":"OfferCatalog","name":"IT services","itemListElement":[%s]}}
+  </script>""" % (SITE_URL, OG_IMAGE, FACEBOOK, LINKEDIN, ",".join(
+    '{"@type":"Offer","itemOffered":{"@type":"Service","name":"%s","alternateName":"%s"}}' % x for x in [
+        ("Security camera (CCTV) installation", "تركيب كاميرات مراقبة"), ("Network installation", "تركيب شبكات"),
+        ("Wi-Fi boost", "تقوية شبكة الواي فاي"), ("Windows Server setup", "تركيب ويندوز سيرفر"),
+        ("Data recovery", "استعادة البيانات"), ("Web design", "تصميم مواقع"),
+        ("Online store development", "إنشاء متجر إلكتروني"), ("Monthly IT support", "دعم فني للشركات")]))
 
 
 LANG_SCRIPT = (
@@ -316,54 +321,54 @@ BOX_ITEMS = {
 SVC_PAGE = {
     "networks": {
         "img": "networks", "img_alt": ("Network cables connected to a switch", "كابلات شبكة متوصلة بسويتش"),
-        "lead": ("Reliable wired and wireless networks, plus CCTV you can watch from your phone.",
-                 "شبكات سلكية ولاسلكية ثابتة، وكاميرات مراقبة تتابعها من موبايلك."),
+        "lead": ("Security cameras you can watch from your phone, plus reliable wired and wireless networks for offices and shops in Cairo &amp; Giza.",
+                 "شركة تركيب كاميرات مراقبة وشبكات في القاهرة والجيزة — كاميرات تتابعها من موبايلك، وشبكات سلكية ولاسلكية ثابتة للمكاتب والمحلات."),
         "items": [
-            ("Network cabling & setup", "تمديد وتجهيز الشبكات", "Structured cabling, switches and routers for small and growing offices.", "تمديد كابلات منظم وسويتشات وراوترات للمكاتب الصغيرة والمتوسعة."),
+            ("Network cabling & setup", "تركيب شبكات الإنترنت", "Structured cabling, switches and routers for small and growing offices.", "تمديد كابلات منظم وسويتشات وراوترات للمكاتب الصغيرة والمتوسعة."),
             ("Network points", "نقاط الشبكة", "New network points installed and tested where you need them.", "تركيب نقاط شبكة جديدة واختبارها في المكان اللي تحتاجه."),
-            ("Router & switch configuration", "إعداد الراوتر والسويتش", "Clean, secure configuration for stable internet across the office.", "إعداد نظيف وآمن لإنترنت ثابت في كل المكتب."),
-            ("Wi-Fi setup, boost & security", "إعداد وتقوية وتأمين الواي فاي", "Better coverage, strong passwords and a separate guest network.", "تغطية أحسن وكلمات سر قوية وشبكة منفصلة للضيوف."),
-            ("CCTV installation", "تركيب كاميرات المراقبة", "Indoor and outdoor cameras installed and positioned properly.", "تركيب كاميرات داخلية وخارجية في الأماكن الصح."),
+            ("Router & switch configuration", "تركيب راوتر وسويتش", "Clean, secure configuration for stable internet across the office.", "إعداد نظيف وآمن لإنترنت ثابت في كل المكتب."),
+            ("Wi-Fi setup, boost & security", "تقوية شبكة الواي فاي وتأمينها", "Access points for better coverage, strong passwords and a separate guest network.", "تركيب أكسس بوينت لتغطية أحسن، وكلمات سر قوية وشبكة منفصلة للضيوف."),
+            ("Security camera (CCTV) installation", "تركيب كاميرات مراقبة", "Indoor and outdoor cameras installed and positioned properly.", "تركيب كاميرات داخلية وخارجية في الأماكن الصح."),
             ("DVR / NVR + mobile viewing", "إعداد DVR / NVR والمشاهدة بالموبايل", "Recording set up and connected to the app on your phone.", "إعداد التسجيل وربطه بالتطبيق على موبايلك."),
             ("Office network relocation", "نقل شبكة المكتب", "Moving to a new office? We move and rebuild your network with minimal downtime.", "بتنقل لمكتب جديد؟ بننقل الشبكة ونجهزها بأقل وقت توقف."),
         ]},
     "servers": {
         "img": "servers", "img_alt": ("Rack of servers in a server room", "راك سيرفرات في غرفة سيرفر"),
-        "lead": ("Servers that are set up right, backed up and kept running.",
-                 "سيرفرات متجهزة صح، عليها باك أب، وشغالة على طول."),
+        "lead": ("Server setup and maintenance in Cairo &amp; Giza — set up right, backed up and kept running.",
+                 "تركيب وصيانة سيرفرات في القاهرة والجيزة — متجهزة صح، عليها باك أب، وشغالة على طول."),
         "items": [
-            ("Windows Server installation", "تنصيب Windows Server", "Clean installation and configuration of Windows Server.", "تنصيب وإعداد Windows Server بشكل نظيف."),
+            ("Windows Server installation", "تركيب ويندوز سيرفر (Windows Server)", "Clean installation and configuration of Windows Server.", "تنصيب وإعداد Windows Server بشكل نظيف."),
             ("Active Directory & domain", "Active Directory والدومين", "Central user accounts, logins and control for every device.", "إدارة مركزية للمستخدمين وتسجيل الدخول والتحكم في كل الأجهزة."),
             ("DNS / DHCP / Group Policy", "DNS / DHCP / GPO", "Core network services and policies configured properly.", "إعداد خدمات الشبكة الأساسية والسياسات بشكل صحيح."),
             ("File server & shared folders", "File Server والمجلدات المشتركة", "Shared folders with the right permissions for each team.", "مجلدات مشتركة بصلاحيات مناسبة لكل فريق."),
-            ("Server troubleshooting", "إصلاح أعطال السيرفرات", "We diagnose and fix server problems fast.", "بنشخص مشاكل السيرفر ونحلها بسرعة."),
-            ("Backup systems", "أنظمة الباك أب", "Automatic backups so you never lose your data.", "نسخ احتياطي تلقائي عشان بياناتك ما تضيعش."),
-            ("Data recovery", "استرجاع البيانات", "Recovering lost data from damaged or failed storage.", "استرجاع البيانات المفقودة من وسائط التخزين التالفة."),
+            ("Server troubleshooting", "صيانة سيرفرات", "We diagnose and fix server problems fast.", "بنشخص مشاكل السيرفر ونحلها بسرعة."),
+            ("Backup systems", "نسخ احتياطي (Backup)", "Automatic backups so you never lose your data.", "باك أب تلقائي عشان بياناتك ما تضيعش."),
+            ("Data recovery", "استعادة البيانات", "Recovering lost data from damaged or failed storage.", "استرجاع البيانات المفقودة من وسائط التخزين التالفة."),
             ("Rack installation & organizing", "تركيب وتنظيم الراك", "A tidy, labeled rack that is easy to maintain.", "راك منظم ومتعلّم وسهل في الصيانة."),
         ]},
     "web": {
         "img": "web", "img_alt": ("Laptop on a desk", "لابتوب على مكتب"),
-        "lead": ("Websites designed in-house — fast, responsive and in Arabic and English.",
-                 "مواقع بنصممها بنفسنا — سريعة ومتجاوبة وبالعربي والإنجليزي."),
+        "lead": ("Web design company in Cairo — fast, responsive websites designed in-house, in Arabic and English.",
+                 "شركة تصميم مواقع في القاهرة — بنصممها بنفسنا، سريعة ومتجاوبة وبالعربي والإنجليزي."),
         "items": [
-            ("Business websites", "مواقع تعريفية", "A clear, professional website that presents your business.", "موقع واضح واحترافي يعرّف بنشاطك."),
-            ("Company websites", "مواقع الشركات الاحترافية", "Multi-page websites with your services, projects and contact forms.", "مواقع متعددة الصفحات فيها خدماتك ومشاريعك وفورم تواصل."),
-            ("E-commerce stores", "متاجر إلكترونية", "Online stores with products, payments and shipping (WooCommerce).", "متاجر أونلاين بالمنتجات والدفع والشحن (WooCommerce)."),
+            ("Business websites", "إنشاء موقع إلكتروني تعريفي", "A clear, professional website that presents your business.", "موقع واضح واحترافي يعرّف بنشاطك."),
+            ("Company website design", "تصميم مواقع شركات", "Multi-page websites with your services, projects and contact forms.", "مواقع متعددة الصفحات فيها خدماتك ومشاريعك وفورم تواصل."),
+            ("E-commerce stores", "إنشاء متجر إلكتروني", "Online stores with products, payments and shipping (WooCommerce).", "متاجر أونلاين بالمنتجات والدفع والشحن (WooCommerce)."),
             ("Landing pages", "صفحات الهبوط", "One focused page for a campaign, product or offer.", "صفحة واحدة مركزة لحملة أو منتج أو عرض."),
             ("Domain, hosting & business email", "الدومين والاستضافة والإيميلات", "We register, connect and set up everything for you.", "بنحجز ونربط ونجهز كل حاجة ليك."),
             ("Website maintenance", "صيانة وإدارة المواقع", "Monthly updates, backups and support for your website.", "تحديثات ونسخ احتياطي ودعم شهري لموقعك."),
         ]},
     "support": {
         "img": "support", "img_alt": ("IT specialist working at multiple monitors", "متخصص IT شغال قدام أكتر من شاشة"),
-        "lead": ("Help when you need it — remotely, on-site, or every month with a support plan.",
-                 "مساعدة وقت ما تحتاجها — عن بُعد، أو في الموقع، أو كل شهر بباقة دعم."),
+        "lead": ("IT support in Cairo &amp; Giza when you need it — remotely, on-site, or every month with a support plan.",
+                 "دعم فني للشركات في القاهرة والجيزة وقت ما تحتاجه — عن بُعد، أو في الموقع، أو كل شهر بباقة دعم."),
         "items": [
             ("Monthly support plans", "باقات الدعم الشهري", "Ongoing care for your devices, network and servers.", "متابعة مستمرة لأجهزتك وشبكتك وسيرفراتك."),
             ("Remote support", "الدعم عن بُعد", "Most problems solved online, fast.", "أغلب المشاكل بتتحل أونلاين بسرعة."),
             ("On-site visits", "زيارات في الموقع", "Technical visits in Cairo & Giza — by visit, half day or full day.", "زيارات فنية في القاهرة والجيزة — بالزيارة أو نص يوم أو يوم كامل."),
-            ("Windows & software installation", "تثبيت ويندوز والبرامج", "Clean installs of Windows and the software your team uses.", "تثبيت نظيف للويندوز والبرامج اللي فريقك بيستخدمها."),
-            ("Software maintenance", "صيانة السوفتوير", "Slow or unstable devices diagnosed and fixed.", "تشخيص وإصلاح الأجهزة البطيئة أو اللي بتهنج."),
-            ("New device & printer setup", "إعداد الأجهزة والطابعات", "New computers and printers ready to work from day one.", "أجهزة وطابعات جديدة جاهزة للشغل من أول يوم."),
+            ("Windows & software installation", "تسطيب ويندوز وبرامج", "Clean installs of Windows and the software your team uses.", "تثبيت نظيف للويندوز والبرامج اللي فريقك بيستخدمها."),
+            ("Computer &amp; laptop software maintenance", "صيانة كمبيوتر ولابتوب (سوفتوير)", "Slow or unstable devices diagnosed and fixed.", "تشخيص وإصلاح الأجهزة البطيئة أو اللي بتهنج."),
+            ("New device & printer setup", "تجهيز الأجهزة وتعريف الطابعة", "New computers and printers ready to work from day one.", "أجهزة وطابعات جديدة جاهزة للشغل من أول يوم."),
         ]},
 }
 
@@ -452,10 +457,10 @@ def page_home():
     checks = "".join(f'<li>{svg(IC["check"], 18, 2.4)}<span data-i18n="web.c{i}">{e}</span></li>' for i, (e, a) in enumerate(web_checks, 1))
     for i, (e, a) in enumerate(web_checks, 1):
         reg(f"web.c{i}", a)
-    return head("home", "IT Digitalize | IT Support, Networks, Servers & Websites in Cairo",
-                "IT Digitalize | دعم فني وشبكات وسيرفرات ومواقع في القاهرة",
-                "Networks, CCTV, servers, websites and monthly IT support for businesses of every size — on-site in Cairo & Giza and online everywhere.",
-                "شبكات وكاميرات مراقبة وسيرفرات ومواقع ودعم فني شهري للشركات بكل أحجامها — في الموقع بالقاهرة والجيزة وأونلاين في أي مكان.") + header("home") + f'''
+    return head("home", "IT Company in Cairo, Egypt | Support, CCTV & Web Design | IT Digitalize",
+                "شركة IT في القاهرة | كاميرات مراقبة وشبكات وتصميم مواقع | IT Digitalize",
+                "IT company in Egypt for security cameras, networks, servers, web design and monthly IT support — on-site in Cairo & Giza, online everywhere.",
+                "شركة IT في مصر: تركيب كاميرات مراقبة، تركيب شبكات، سيرفرات، تصميم مواقع ومتاجر إلكترونية، ودعم فني شهري — في القاهرة والجيزة وأونلاين.") + header("home") + f'''
   <main>
     <section class="hero" id="top">
       <div class="container">
@@ -495,7 +500,7 @@ def page_home():
     <section class="section" id="web">
       <div class="container split">
         <div class="reveal">
-          {T("span", "web.eyebrow", "Web design", "تصميم المواقع", 'class="eyebrow"')}
+          {T("span", "web.eyebrow", "Web design in Egypt", "تصميم مواقع إلكترونية", 'class="eyebrow"')}
           {T("h2", "web.title", "Websites that bring you customers", "مواقع بتجيبلك عملاء")}
           {T("p", "web.sub", "Business websites, online stores and landing pages — designed in-house, fast on every device, in Arabic and English.", "مواقع تعريفية ومتاجر إلكترونية وصفحات هبوط — بنصممها بنفسنا، سريعة على كل الأجهزة، بالعربي والإنجليزي.")}
           <ul class="checklist">{checks}</ul>
@@ -515,7 +520,7 @@ def page_home():
       <div class="container">
         <header class="section-header reveal">
           {T("h2", "why.title", "Why IT Digitalize", "ليه IT Digitalize")}
-          {T("p", "why.sub", "One trusted team for all your business technology", "فريق واحد تثق فيه لكل تكنولوجيا شغلك")}
+          {T("p", "why.sub", "An IT company in Cairo &amp; Giza you can trust with all your business technology", "شركة IT في القاهرة والجيزة تثق فيها لكل تكنولوجيا شغلك")}
         </header>
         {features_grid()}
       </div>
@@ -540,6 +545,13 @@ reg("cta.consult", "استشارة مجانية")
 reg("box.more", "اعرف أكتر ←")
 
 
+SVC_H2 = {  # search-friendly headings, services page only
+    "networks": ("CCTV &amp; Network Installation", "تركيب كاميرات مراقبة وشبكات"),
+    "servers": ("Windows Server, Backup &amp; Data Recovery", "سيرفرات ونسخ احتياطي واستعادة البيانات"),
+    "web": ("Web Design &amp; Online Stores", "تصميم مواقع إلكترونية ومتاجر أونلاين"),
+    "support": ("IT Support for Businesses", "دعم فني للشركات وصيانة كمبيوتر"),
+}
+
 def page_services():
     body = ""
     for n, (cid, ic, en, ar) in enumerate(CATS):
@@ -556,7 +568,7 @@ def page_services():
       <div class="container svc{rev}">
         <div class="svc__media reveal"><img src="{img(d["img"])}" {ATTR(f"svc.{cid}.alt", "alt", d["img_alt"][0], d["img_alt"][1])} loading="lazy" width="1000" height="750"></div>
         <div class="reveal">
-          <h2>{svg(IC[ic], 34, 1.7)}<span data-i18n="cat.{cid}">{en}</span></h2>
+          <h2>{svg(IC[ic], 34, 1.7)}{T("span", f"svc.{cid}.h2", *SVC_H2[cid])}</h2>
           {T("p", f"svc.{cid}.lead", d["lead"][0], d["lead"][1])}
           <ul class="svc-list">{items}</ul>
           <a class="btn btn--primary" href="pricing.html?cat={cid}" data-i18n="cta.calc">Calculate your price</a>
@@ -567,13 +579,13 @@ def page_services():
                          for i, (ic, a, b, c, d) in enumerate(FEATURES, 1))
     for i, (ic, a, b, c, d) in enumerate(FEATURES, 1):
         reg(f"feat.{i}.t", b); reg(f"feat.{i}.d", d)
-    return head("services", "IT Services: Networks, CCTV, Servers & Web | IT Digitalize", "خدمات الشبكات والكاميرات والسيرفرات والمواقع | IT Digitalize",
-                "Networks & CCTV, servers, websites and IT support — everything your business needs from one team.",
-                "شبكات وكاميرات وسيرفرات ومواقع ودعم فني — كل اللي شغلك محتاجه من فريق واحد.") + header("services") + f'''
+    return head("services", "CCTV, Network, Server & Web Design Services Egypt | IT Digitalize", "تركيب كاميرات مراقبة وشبكات وسيرفرات وتصميم مواقع | IT Digitalize",
+                "Security camera installation, structured cabling, Windows Server, data recovery, web design and IT support in Cairo & Giza — from one team.",
+                "تركيب كاميرات مراقبة، تركيب شبكات وتقوية الواي فاي، سيرفرات واستعادة البيانات، تصميم مواقع ومتاجر إلكترونية، ودعم فني في القاهرة والجيزة.") + header("services") + f'''
   <main>
     <section class="page-hero">
       <div class="container">
-        {T("h1", "svcp.title", "Our Services", "خدماتنا")}
+        {T("h1", "svcp.title", "IT Services in Cairo &amp; Giza", "خدمات IT في القاهرة والجيزة")}
         {T("p", "svcp.sub", "Everything your business needs, from one team", "كل اللي شغلك محتاجه، من فريق واحد")}
       </div>
     </section>
@@ -582,7 +594,7 @@ def page_services():
       <div class="container">
         <div class="about-box reveal">
           <div class="about-box__text">
-            {T("span", "about.eyebrow", "About IT Digitalize", "عن IT Digitalize", 'class="eyebrow"')}
+            {T("span", "about.eyebrow", "IT company in Cairo &amp; Giza", "شركة IT في القاهرة والجيزة", 'class="eyebrow"')}
             {T("h2", "about.h", "Your IT department — without hiring one", "قسم الـ IT بتاعك — من غير ما تعيّن واحد")}
             {T("p", "about.p", "IT Digitalize plans, builds and looks after the technology businesses depend on: networks, CCTV, servers, websites and day-to-day IT support. Clear prices, fast response and one team you can call for everything.", "IT Digitalize بتخطط وتنفذ وتتابع التكنولوجيا اللي شغلك معتمد عليها: الشبكات والكاميرات والسيرفرات والمواقع والدعم الفني اليومي. أسعار واضحة ورد سريع وفريق واحد تكلمه في كل حاجة.")}
           </div>
@@ -611,9 +623,9 @@ def page_pricing():
                f'<span class="goal__icon">{svg(IC[ic], 30, 1.7)}</span>'
                f'{T("strong", f"goal.{gid}.t", te, ta)}{T("span", f"goal.{gid}.d", de, da)}</button>')
     GOALS_HTML = gh
-    return head("pricing", "IT Support Prices & Calculator in Cairo | IT Digitalize", "أسعار الدعم الفني وحاسبة التكلفة في القاهرة | IT Digitalize",
-                "Calculate the price of IT services and monthly support plans instantly.",
-                "احسب سعر خدمات الـ IT وباقات الدعم الشهري على طول.") + header("pricing") + f'''
+    return head("pricing", "CCTV, Network, Website & IT Support Prices Egypt | IT Digitalize", "سعر تركيب كاميرات المراقبة والشبكات والمواقع | IT Digitalize",
+                "Calculate your price instantly: security cameras, networks, servers, website design and monthly IT support plans in Cairo & Giza.",
+                "احسب على طول سعر تركيب كاميرات المراقبة والشبكات والسيرفرات، وسعر تصميم موقع، وباقات الدعم الفني الشهري في القاهرة والجيزة.") + header("pricing") + f'''
   <main>
     <section class="page-hero">
       <div class="container">
@@ -725,7 +737,7 @@ reg("plan.request", "ابدأ الباقة دي")
 
 
 def page_contact():
-    return head("contact", "Contact IT Support in Cairo & Giza | IT Digitalize", "تواصل مع دعم فني في القاهرة والجيزة | IT Digitalize",
+    return head("contact", "Contact an IT Company in Cairo & Giza | IT Digitalize", "تواصل مع شركة IT في القاهرة والجيزة | IT Digitalize",
                 "Contact IT Digitalize — WhatsApp, phone or the form. Free consultation, reply within 1 hour.",
                 "تواصل مع IT Digitalize — واتساب أو تليفون أو الفورم. استشارة مجانية ورد خلال ساعة.") + header("contact") + f'''
   <main>
